@@ -5981,8 +5981,8 @@ fn new_project(s: &mut Session, p: &Value) -> Result<Value> {
 }
 
 fn schema_backup_path(path: &str, schema: u32) -> String {
-    let stem = path.strip_suffix(".fcproj").unwrap_or(path);
-    format!("{stem} (schema v{schema} backup).fcproj")
+    let (stem, ext) = path.strip_suffix(".studioproj").map_or_else(|| (path.strip_suffix(".fcproj").unwrap_or(path), "fcproj"), |stem| (stem, "studioproj"));
+    format!("{stem} (schema v{schema} backup).{ext}")
 }
 
 /// Make `proj` the session's project (fresh history, media pool and editor state).

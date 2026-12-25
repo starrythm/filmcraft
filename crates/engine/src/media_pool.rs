@@ -666,7 +666,7 @@ impl MediaPool {
     /// [`crate::doc_path::resolve`] resolves it, any other path as given.
     pub fn follow(&self, path: &str) -> Result<String, crate::doc_path::NotFollowed> {
         // The web host reads only the files the user gave it, under its own virtual paths.
-        if cfg!(target_arch = "wasm32") {
+        if cfg!(target_arch = "wasm32") || path.starts_with(filmcraft_project::attached::HOSTED_MEDIA) {
             return Ok(path.to_string());
         }
         match self.stored.read().unwrap_or_else(PoisonError::into_inner).get(path) {
@@ -1081,12 +1081,12 @@ impl MediaPool {
 
     /// A render-side provider bound to a project snapshot (proxies when enabled).
     pub fn provider(self: &Arc<Self>, project: Arc<Project>, services: Arc<dyn Services>) -> PoolProvider {
-        PoolProvider { pool: self.clone(), as_of: self.last_change(), project, services, full_res: false, used: None, own: None }
+        PoolProvider { pool: self.clone(), as_of: self.last_change(), project, services, full_res: false, used: None, own: None, hosted: HashMap::new() }
     }
 
     /// A provider that always reads full-resolution media (export).
     pub fn full_res_provider(self: &Arc<Self>, project: Arc<Project>, services: Arc<dyn Services>) -> PoolProvider {
-        PoolProvider { pool: self.clone(), as_of: self.last_change(), project, services, full_res: true, used: None, own: None }
+        PoolProvider { pool: self.clone(), as_of: self.last_change(), project, services, full_res: true, used: None, own: None, hosted: HashMap::new() }
     }
 }
 
@@ -1116,6 +1116,9 @@ pub struct PoolProvider {
     used: Option<Mutex<BTreeMap<ItemId, Option<OfflineStatus>>>>,
     /// Per media item, its own copy or None to share the pool's source ([`PoolProvider::own_sources`]).
     own: Option<Mutex<HashMap<ItemId, Option<OwnCopy>>>>,
+    /// The sources hosts had put in the pool when [`PoolProvider::own_sources`] was called: the
+    /// job draws these, whatever the pool is given for the items while it runs.
+    hosted: HashMap<ItemId, SharedSource>,
 }
 
 impl PoolProvider {
@@ -1124,6 +1127,9 @@ impl PoolProvider {
     /// its frames, or seek their decoder away from the playhead. The copies close with the provider.
     pub fn own_sources(mut self) -> Self {
         self.own = self.full_res.then(Mutex::default);
+        let sources = self.pool.sources.read().unwrap_or_else(PoisonError::into_inner);
+        self.hosted = sources.cached.iter().filter(|(_, c)| c.key.is_empty()).map(|(id, c)| (*id, c.source.clone())).collect();
+        drop(sources);
         self
     }
 
@@ -1189,6 +1195,9 @@ impl PoolProvider {
 impl filmcraft_render::SourceProvider for PoolProvider {
     fn source(&self, item: ItemId) -> Option<SharedSource> {
         let media = self.project.resolve_media(item).map(|(media, _, _)| media);
+        if let Some(hosted) = media.and_then(|media| self.hosted.get(&media)) {
+            return Some(hosted.clone());
+        }
         let own = media.and_then(|media| self.own_copy(media));
         let shared = own.is_none();
         let src = match own {

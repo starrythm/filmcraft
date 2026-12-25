@@ -9,6 +9,7 @@
 
 #![cfg_attr(not(test), deny(clippy::unwrap_used, clippy::expect_used, clippy::panic, clippy::unimplemented, clippy::todo, clippy::unreachable))]
 
+pub mod attached;
 pub mod caption;
 pub mod effect;
 pub mod essential;
@@ -135,6 +136,9 @@ pub struct Project {
     /// that don't know it ignore it, which costs only the fallback.
     #[serde(default, skip_serializing_if = "BTreeMap::is_empty")]
     pub saved_media_paths: BTreeMap<ItemId, SavedMediaPaths>,
+    /// The document of the app FilmCraft is embedded in.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub attached: Option<attached::Attached>,
 }
 
 /// The absolute paths a project file keeps beside a media item's relative ones
@@ -175,6 +179,7 @@ impl Project {
             narrations: BTreeMap::new(),
             notes: String::new(),
             saved_media_paths: BTreeMap::new(),
+            attached: None,
         }
     }
 

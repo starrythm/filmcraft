@@ -128,6 +128,9 @@ pub(crate) fn scan_items<'a>(items: impl IntoIterator<Item = &'a filmcraft_proje
     for it in items {
         let ItemKind::Media(m) = &it.kind else { continue };
         let MediaRef::File { path } = &m.media else { continue };
+        if path.starts_with(filmcraft_project::attached::HOSTED_MEDIA) {
+            continue;
+        }
         let status = if m.offline {
             "offline"
         } else if !exists(path) {

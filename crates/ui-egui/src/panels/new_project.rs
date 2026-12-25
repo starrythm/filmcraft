@@ -69,13 +69,15 @@ impl Request {
 }
 
 fn file_name(project: &str) -> String {
-    format!("{project}.fcproj")
+    format!("{project}.studioproj")
 }
 
 /// The project's name as typed, without the spaces around it or a `.fcproj` at its end.
 fn clean(name: &str) -> &str {
     let name = name.trim();
-    let stem = name.len().checked_sub(".fcproj".len()).filter(|at| name.get(*at..).is_some_and(|end| end.eq_ignore_ascii_case(".fcproj")));
+    let stem = [".studioproj", ".fcproj"]
+        .into_iter()
+        .find_map(|ext| name.len().checked_sub(ext.len()).filter(|at| name.get(*at..).is_some_and(|end| end.eq_ignore_ascii_case(ext))));
     stem.and_then(|at| name.get(..at)).unwrap_or(name).trim()
 }
 
