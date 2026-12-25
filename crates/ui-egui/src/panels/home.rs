@@ -287,6 +287,7 @@ pub fn show(app: &mut FilmcraftApp, ui: &mut egui::Ui) {
     // The community links stand in a footer under the page, centred and quieter than the cards: the page scrolls above
     // them, they never cover it, and they come last in Tab order.
     let wide_id = egui::Id::unique("filmcraft.home.footerWidth");
+    let community = app.host.name.is_none();
     // The footer stands on the page's own surround, which the start page paints only behind itself.
     let env = Env::of(ui);
     let look = SurroundLook::of(&env.tokens).shown(env.canvas_pattern);
@@ -295,6 +296,9 @@ pub fn show(app: &mut FilmcraftApp, ui: &mut egui::Ui) {
         .fill()
         .gap(Gap::None)
         .footer(|ui, _| {
+            if !community {
+                return;
+            }
             if let Some(url) = footer(ui, svg, wide_id) {
                 link_action = Some(url);
             }

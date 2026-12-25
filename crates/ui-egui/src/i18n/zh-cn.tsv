@@ -438,8 +438,8 @@
 	No background jobs.	无后台任务。
 	Recover Unsaved Changes	恢复未保存的更改
 	Untitled	未命名
-	FilmCraft was closed while “{name}” had unsaved changes.	FilmCraft 在“{name}”存在未保存的更改时被关闭。
-	FilmCraft quit unexpectedly while “{name}” had unsaved changes.	FilmCraft 在“{name}”存在未保存的更改时意外退出。
+	FilmCraft was closed while “{name}” had unsaved changes.	PRAE 在“{name}”存在未保存的更改时被关闭。
+	FilmCraft quit unexpectedly while “{name}” had unsaved changes.	PRAE 在“{name}”存在未保存的更改时意外退出。
 	Recover unsaved changes from {when}?	恢复 {when} 的未保存更改吗？
 	The project had not been saved yet.	该项目尚未保存。
 	{n} sessions have unsaved changes:	{n} 个会话存在未保存的更改：
@@ -979,7 +979,7 @@
 	Font family	字体族
 	Label Colors	标签颜色
 	Decoded frames held for the monitors and thumbnails: {used} of {budget}.	为监视器和缩略图保留的解码帧：{used} / {budget}。
-	FilmCraft keeps the rest of the RAM free for other applications.	FilmCraft 将剩余内存留给其他应用程序。
+	FilmCraft keeps the rest of the RAM free for other applications.	PRAE 将剩余内存留给其他应用程序。
 	not available in this session	在当前会话中不可用
 	Currently: {loc} — {files} file(s), {size}	当前：{loc} — {files} 个文件，{size}
 	 ({ch} output channels)	 （{ch} 个输出通道）
@@ -1469,7 +1469,7 @@
 	Center of Sphere	球体中心
 	Cents	音分
 	Change to Color	更改为颜色
-	Changes are copied in the background a moment after each edit. If FilmCraft quits unexpectedly, they are offered the next time it starts.	每次编辑后，更改会在后台稍后复制。如果 FilmCraft 意外退出，下次启动时会提示恢复。
+	Changes are copied in the background a moment after each edit. If FilmCraft quits unexpectedly, they are offered the next time it starts.	每次编辑后，更改会在后台稍后复制。如果 PRAE 意外退出，下次启动时会提示恢复。
 	Channel	通道
 	Channel Blur	通道模糊
 	Channel Mix	通道混合
@@ -1842,7 +1842,7 @@
 	Hard Limiter	硬限制器
 	Hard Mix	硬混合
 	Hardware decoding	硬件解码
-	Hardware decoding: Auto uses the system's video decoder (VideoToolbox on macOS, Media Foundation on Windows, VA-API for H.264 and HEVC on Linux) for the streams it supports, and FilmCraft's own decoder for everything else or if the hardware fails. Media that is already open keeps its decoder until it is reopened.	硬件解码：自动模式对支持的流使用系统视频解码器（macOS 上为 VideoToolbox，Windows 上为 Media Foundation，Linux 上对 H.264 和 HEVC 使用 VA-API），其余情况或硬件失败时回退到 FilmCraft 自带的解码器。已打开的媒体会保留其解码器，直到重新打开。
+	Hardware decoding: Auto uses the system's video decoder (VideoToolbox on macOS, Media Foundation on Windows, VA-API for H.264 and HEVC on Linux) for the streams it supports, and FilmCraft's own decoder for everything else or if the hardware fails. Media that is already open keeps its decoder until it is reopened.	硬件解码：自动模式对支持的流使用系统视频解码器（macOS 上为 VideoToolbox，Windows 上为 Media Foundation，Linux 上对 H.264 和 HEVC 使用 VA-API），其余情况或硬件失败时回退到 PRAE 自带的解码器。已打开的媒体会保留其解码器，直到重新打开。
 	Head Size	头部大小
 	Heart	心形
 	Height	高度
@@ -2112,7 +2112,7 @@
 	Night	夜景
 	No Motion	无运动
 	No Scroll	不滚动
-	No plugins are installed. Changes will take effect the next time you start FilmCraft.	未安装任何插件。更改将在下次启动 FilmCraft 时生效。
+	No plugins are installed. Changes will take effect the next time you start FilmCraft.	未安装任何插件。更改将在下次启动 PRAE 时生效。
 	Noise	噪点
 	Noise & Grain	噪点与颗粒
 	Noise (Legacy)	噪点（旧版）
@@ -2543,7 +2543,7 @@
 	Template Properties	模板属性
 	Text Animator	文本动画器
 	Text Color	文本颜色
-	The media cache holds render previews of unsaved projects and other files FilmCraft can recreate. Deleting them is always safe; FilmCraft rebuilds them as needed.	媒体缓存保存未保存项目的渲染预览，以及其他 FilmCraft 可重建的文件。删除它们始终安全；FilmCraft 会在需要时重新构建。
+	The media cache holds render previews of unsaved projects and other files FilmCraft can recreate. Deleting them is always safe; FilmCraft rebuilds them as needed.	媒体缓存保存未保存项目的渲染预览，以及其他 PRAE 可重建的文件。删除它们始终安全；PRAE 会在需要时重新构建。
 	Thickness	厚度
 	Tile Gradient	平铺渐变
 	Tilt	倾斜
@@ -2642,6 +2642,8 @@
 	Vertical Flip	垂直翻转
 	Vertical Margin	垂直边距
 	Very Narrow	极窄
+	Video {n}	视频 {n}
+	Audio {n}	音频 {n}
 	Video 1	视频 1
 	Video 2	视频 2
 	Video 3	视频 3
@@ -2753,7 +2755,7 @@
 	System Compatibility Report	系统兼容性报告
 	no GPU adapter: the CPU compositor is used	无 GPU 适配器：使用 CPU 合成器
 	Avid Log Exchange	Avid Log Exchange
-	FilmCraft Project	FilmCraft 项目
+	FilmCraft Project	PRAE 项目
 	{name} Selection.fcproj	{name} Selection.fcproj
 	{name} (Simplified)	{name}（简化）
 	Find in:	查找位置：
@@ -2893,7 +2895,7 @@
 	Start Queue	启动队列
 	Stop	停止
 	Clear Finished	清除已完成
-	Not supported by FilmCraft's encoders yet	FilmCraft 的编码器尚不支持
+	Not supported by FilmCraft's encoders yet	PRAE 的编码器尚不支持
 	Sequence name	序列名称
 	Folder	文件夹
 	Preset	预设
@@ -2982,7 +2984,7 @@
 	Drag a clip to slide it between its neighbours.	拖动剪辑以在其相邻剪辑之间滑动。
 	Drag to scroll the timeline.	拖动以滚动时间轴。
 	Click to zoom in; Opt-click to zoom out.	单击以放大；Opt-单击以缩小。
-	FilmCraft hit an error	FilmCraft 遇到错误
+	FilmCraft hit an error	PRAE 遇到错误
 	Details: {path}	详细信息：{path}
 	Opened {url}	已打开 {url}
 	(empty)	（空）
@@ -3244,7 +3246,7 @@
 	QuickTime, ProRes 4444 (4:4:4) with alpha channel, 24-bit 48 kHz PCM	QuickTime，ProRes 4444 (4:4:4)，带 Alpha 通道，24 位 48 kHz PCM
 	QuickTime, ProRes 4444 XQ (4:4:4), 24-bit 48 kHz PCM	QuickTime，ProRes 4444 XQ (4:4:4)，24 位 48 kHz PCM
 	QuickTime, ProRes 422, 24-bit 48 kHz PCM	QuickTime，ProRes 422，24 位 48 kHz PCM
-	Quit FilmCraft	退出 FilmCraft
+	Quit FilmCraft	退出 PRAE
 	Rate Stretch Tool	速率伸缩工具
 	Razor Tool	剃刀工具
 	Rectangle Tool	矩形工具
@@ -3546,8 +3548,8 @@
 	Composite in Linear Color	在线性色彩中合成
 	Auto Tone Map Media (HDR and log into SDR)	自动色调映射媒体（HDR 与 log 映射至 SDR）
 	Configure…	配置…
-	Not supported in FilmCraft yet	FilmCraft 尚不支持
-	FilmCraft always composites in linear light	FilmCraft 始终在线性光中合成
+	Not supported in FilmCraft yet	PRAE 尚不支持
+	FilmCraft always composites in linear light	PRAE 始终在线性光中合成
 	Loop marked range	循环标记范围
 	Play Source	播放源
 	Source Play/Stop	源播放/停止
@@ -3646,8 +3648,8 @@
 	Web Link	Web 链接
 	Flash Cue Point	闪存提示点
 	Invalid duration: {error}	持续时间无效：{error}
-	H.265 (HEVC) needs a hardware encoder (NVENC on NVIDIA GPUs, VideoToolbox on macOS); none was found on this machine, and FilmCraft has no software H.265 encoder yet. Choose H.264 or ProRes instead.	H.265 (HEVC) 需要硬件编码器（NVIDIA GPU 上的 NVENC、macOS 上的 VideoToolbox）；本机未找到，且 FilmCraft 尚无软件 H.265 编码器。请改选 H.264 或 ProRes。
-	AV1 needs a hardware encoder; none was found on this machine, and FilmCraft has no software AV1 encoder yet.	AV1 需要硬件编码器；本机未找到，且 FilmCraft 尚无软件 AV1 编码器。
+	H.265 (HEVC) needs a hardware encoder (NVENC on NVIDIA GPUs, VideoToolbox on macOS); none was found on this machine, and FilmCraft has no software H.265 encoder yet. Choose H.264 or ProRes instead.	H.265 (HEVC) 需要硬件编码器（NVIDIA GPU 上的 NVENC、macOS 上的 VideoToolbox）；本机未找到，且 PRAE 尚无软件 H.265 编码器。请改选 H.264 或 ProRes。
+	AV1 needs a hardware encoder; none was found on this machine, and FilmCraft has no software AV1 encoder yet.	AV1 需要硬件编码器；本机未找到，且 PRAE 尚无软件 AV1 编码器。
 	Enter a positive duration within the supported speed range.	请输入支持的速度范围内的正时长。
 	Show Video Names	显示视频名称
 	Show Audio Names	显示音频名称
@@ -3747,8 +3749,8 @@
 	FilmCraft Updates	FilmCraft 更新
 	FilmCraft {version} is currently the newest version available.	FilmCraft {version} 目前已是最新版本。
 	Gradient Angle	渐变角度
-	Hardware decoding: Auto uses the system's video decoder (VideoToolbox on macOS, Media Foundation on Windows, VA-API or NVDEC for H.264 and HEVC on Linux) for the streams it supports, and FilmCraft's own decoder for everything else or if the hardware fails. Media that is already open keeps its decoder until it is reopened.	硬件解码：自动模式对支持的流使用系统视频解码器（macOS 的 VideoToolbox、Windows 的 Media Foundation、Linux 上 H.264 和 HEVC 的 VA-API 或 NVDEC），对其余内容或在硬件故障时使用 FilmCraft 自带的解码器。已打开的媒体在重新打开之前会保留其解码器。
-	Hide FilmCraft	隐藏 FilmCraft
+	Hardware decoding: Auto uses the system's video decoder (VideoToolbox on macOS, Media Foundation on Windows, VA-API or NVDEC for H.264 and HEVC on Linux) for the streams it supports, and FilmCraft's own decoder for everything else or if the hardware fails. Media that is already open keeps its decoder until it is reopened.	硬件解码：自动模式对支持的流使用系统视频解码器（macOS 的 VideoToolbox、Windows 的 Media Foundation、Linux 上 H.264 和 HEVC 的 VA-API 或 NVDEC），对其余内容或在硬件故障时使用 PRAE 自带的解码器。已打开的媒体在重新打开之前会保留其解码器。
+	Hide FilmCraft	隐藏 PRAE
 	Hide Others	隐藏其他
 	Light Theme	浅色主题
 	Linear Gradient	线性渐变
@@ -3818,3 +3820,430 @@
 	{added} added to the export queue	已将 {added} 项添加到导出队列
 	{added} added to the export queue, {skipped} skipped: {details}	已将 {added} 项添加到导出队列，跳过 {skipped} 项：{details}
 	bin must be a Project bin id, not {value}	素材箱必须是项目素材箱 ID，而不是 {value}
+# PRAE: what the catalog lacked of the words the editor shows.
+	Could not load the language font. Please try again.	无法载入语言字体，请重试。
+	All files	所有文件
+	Files can't be imported here	这里不能导入文件
+	Downloading	正在下载
+	Stabilizing	正在稳定
+	Transcribing	正在转录
+	track is locked	轨道已锁定
+	Audio hardware: the default output device cannot be opened; using '{device}'	音频硬件：无法打开默认输出设备，改用“{device}”
+	Downloading natural voices	正在下载自然语音
+	No audio output device found: playing without sound (check Settings > Audio Hardware)	未找到音频输出设备：播放时没有声音（请检查 设置 > 音频硬件）
+	Synthesizing speech	正在合成语音
+	Drag the tab to move the panel	拖动选项卡以移动面板
+	audio	音频
+	video	视频
+	video + audio	视频 + 音频
+	{name} · {mode} · {secs} s	{name} · {mode} · {secs} 秒
+	{n} bins	{n} 个素材箱
+	{name}: open or create a project first	{name}：请先打开或新建项目
+	Loading language font…	正在载入语言字体…
+	Couldn't open {path}: {error}	无法打开 {path}：{error}
+	Couldn't show {path} in the file manager: {error}	无法在文件管理器中显示 {path}：{error}
+	Link address	链接地址
+	Copy of the project saved to {path}	项目副本已保存到 {path}
+	Open a project clip in Source to insert or overwrite.	请先在“源”中打开一个项目剪辑，再插入或覆盖。
+	Open or start a project first.	请先打开或新建项目。
+	Project saved to {path}	项目已保存到 {path}
+	System Info…	系统信息…
+	No file service is available	没有可用的文件服务
+	Don't show until next copy	下次复制前不再显示
+	From:	从：
+	Keyframes:	关键帧：
+	Label Color	标签颜色
+	Maintain Timing	保持时间
+	Stretch to Fit	拉伸以适合
+	Ticked attributes are removed from the selected clips.	勾选的属性会从所选剪辑中移除。
+	To:	到：
+	{n} clips	{n} 个剪辑
+	Response	响应
+	Transfer curve	传输曲线
+	Caption Track	字幕轨道
+	Not every caption fits this format	并非所有字幕都适合此格式
+	{name} was exported with these changes:	{name} 已导出，有以下更改：
+	Part of the file was not imported as it is	文件的一部分未能按原样导入
+	{name} was imported with these changes:	{name} 已导入，有以下更改：
+	Move down	下移
+	Move up	上移
+	Attributes pasted with the last choice. Copy a clip to choose again.	已按上次的选择粘贴属性。再次复制剪辑可重新选择。
+	Subclip:	子剪辑：
+	fr	帧
+	The clip or the sequence changed while the Clip Mismatch question was open; the edit was not made.	询问剪辑不匹配期间，剪辑或序列发生了变化；未执行此编辑。
+	HLG to SDR conversion:	HLG 到 SDR 转换：
+	Color Picker	拾色器
+	Files	文件
+	No file dialog is available here; type the path instead.	这里无法打开文件对话框，请直接输入路径。
+	Peak Amplitude:	峰值振幅：
+	Effect properties	效果属性
+	Needs analysis	需要分析
+	Source and sequence	源和序列
+	Stabilize	稳定
+	Time ruler	时间标尺
+	Keyframe	关键帧
+	Apply Preset	应用预设
+	Mask	蒙版
+	No Presets for This Effect	此效果没有预设
+	The clip's effects changed while the LUT was chosen; the LUT was not set.	选择 LUT 期间剪辑的效果发生了变化；未设置 LUT。
+	Effects menu	效果菜单
+	Presets can't be renamed here.	这里不能重命名预设。
+	Caption burning is enabled.	已启用字幕烧录。
+	Captions in this range will be omitted.	此范围内的字幕将被省略。
+	End	结尾
+	Start	开头
+	Choose folder	选择文件夹
+	Constant QP needs a hardware encoder that takes these settings	恒定 QP 需要支持这些设置的硬件编码器
+	Export filename	导出文件名
+	Hardware encoders support neither two-pass encoding nor constant quality mode	硬件编码器不支持两遍编码和恒定质量模式
+	Max	最大
+	Min	最小
+	Pixel Format	像素格式
+	Quantizer	量化器
+	Target	目标
+	True Peak	真实峰值
+	Will save as {name}	将保存为 {name}
+	Eyedropper: the clip's effects changed; arm it again	吸管：剪辑的效果已变化，请重新启用吸管
+	Adds a recovered copy. Save the project to keep it.	将添加一个恢复的副本。保存项目即可保留。
+	Allow backup cleanup	允许清理备份
+	Backups across all bins	所有素材箱的备份总数
+	Bin Backup Limits	素材箱备份上限
+	Checking saved versions…	正在检查保存的版本…
+	Clean Up	清理
+	Confirm cleanup first.	请先确认清理。
+	Could not preview backup cleanup.	无法预览备份清理。
+	I understand this cannot be undone	我知道此操作无法撤销
+	Newest first. Select a save to browse its sequences.	最新的在前。选择一次保存以浏览其中的序列。
+	Older saves…	更早的保存…
+	Preview Backup Cleanup	预览备份清理
+	Recover Sequence	恢复序列
+	Restore Copy	恢复副本
+	Save {n}	保存 {n}
+	Saved version	保存的版本
+	Sequence Recovery	序列恢复
+	Sequence recovered. Save to keep the copy.	序列已恢复。保存项目即可保留副本。
+	The project changed. Reopen this dialog.	项目已变化。请重新打开此对话框。
+	This save contains no sequences.	此次保存中没有序列。
+	Versions per bin	每个素材箱的版本数
+	Enter a name and path	请输入名称和路径
+	Import into project	导入到项目中
+	This format does not support 16 bit	此格式不支持 16 位
+	Corner radius	圆角半径
+	Gradient Position	渐变位置
+	Text layer	文本图层
+	Vertical text cannot wrap in a box	竖排文字不能在文本框中换行
+	Category	类别
+	Off Screen	画外
+	Template: {name}	模板：{name}
+	Templates	模板
+	Editable properties	可编辑属性
+	Family	字体系列
+	Fonts used in the project	项目中使用的字体
+	Include {row}	包含 {row}
+	Property	属性
+	Property name	属性名称
+	Uses	使用次数
+	With	替换为
+	Close {name}	关闭 {name}
+	Demo project hidden	已隐藏演示项目
+	Demo project hidden for this session only	仅在本次运行中隐藏演示项目
+	Hide Demo Project	隐藏演示项目
+	New Project	新建项目
+	Remove from Recent Files	从最近的文件中移除
+	Remove {name} from Recent Files	从最近的文件中移除 {name}
+	Start a project	开始一个项目
+	This project is open	此项目已打开
+	{name} removed from Recent Files	已从最近的文件中移除 {name}
+	No recent projects yet. Projects you open or save are listed here.	还没有最近的项目。你打开或保存过的项目会列在这里。
+	Recent Projects	最近的项目
+	This project is open. Saved: {modified}	此项目已打开。保存时间：{modified}
+	{ext} Project	{ext} 项目
+	Codec	编解码器
+	UI	界面
+	Attach Proxies	连接代理
+	Attached proxies to {count} of {total} clips	已为 {total} 个剪辑中的 {count} 个连接代理
+	Audio: {value}	音频：{value}
+	Average Data Rate: {value}	平均数据速率：{value}
+	Collecting system information…	正在收集系统信息…
+	Colour: {value}	颜色：{value}
+	Copy these details into your bug report.	将这些详细信息复制到问题报告中。
+	Couldn't copy the system information: {error}	无法复制系统信息：{error}
+	Dolby Vision: {value}	杜比视界：{value}
+	File Path: {value}	文件路径：{value}
+	File Size: {value}	文件大小：{value}
+	No proxies attached	没有连接代理
+	Passed	通过
+	System Info	系统信息
+	System information	系统信息
+	System information copied	已复制系统信息
+	System information is ready to copy	系统信息可以复制了
+	Total Duration: {value}	总持续时间：{value}
+	Type: {value}	类型：{value}
+	Unchanged: {source} — {reason}	未更改：{source} — {reason}
+	Unused proxy: {path}	未使用的代理：{path}
+	Video: {value}	视频：{value}
+	{name} on/off	开关{name}
+	The frame rate changed. Reopen the marker to continue.	帧速率已变化。请重新打开标记以继续。
+	Marker menu	标记菜单
+	Scope	范围
+	Create rectangle mask	创建矩形蒙版
+	Delete Mask Vertices	删除蒙版顶点
+	Expansion	扩展
+	Free draw mask	自由绘制蒙版
+	Mask mode	蒙版模式
+	Mask offsets	蒙版偏移
+	Mask path	蒙版路径
+	Mask roundness	蒙版圆度
+	The mask could not be placed on the clip	无法将蒙版放到剪辑上
+	Tracking method	跟踪方法
+	Resize folders	调整文件夹栏大小
+	Thumbnail size	缩略图大小
+	Column	列
+	Entry	条目
+	(none)	（无）
+	Folders	文件夹
+	Cancel relink	取消重新链接
+	Disk space	磁盘空间
+	Include Handles	包含余量
+	Nothing attached: another project opened meanwhile	未连接：期间打开了另一个项目
+	Cube LUT	Cube LUT
+	Any Color	任意颜色
+	Any Kind	任意类型
+	Audio analysis	音频分析
+	Clear {name}	清除{name}
+	Clip Overlap	剪辑重叠
+	Comments	注释
+	Demosaic	去马赛克
+	Edit Metadata	编辑元数据
+	Editing {count} selected clips. Leave fields blank to keep existing values.	正在编辑所选的 {count} 个剪辑。留空的字段保持原值。
+	Exposure (stops)	曝光（挡）
+	Find in	查找范围
+	Flash Cue	闪现提示
+	Frames per Still	每张静帧的帧数
+	Keep	保留
+	Kind	类型
+	Match	匹配
+	Media Name	媒体名称
+	Names	名称
+	Names and Comments	名称和注释
+	Normalize Mix Track to	将混音轨道标准化为
+	Operator	运算符
+	Ordering	排序
+	Segmentation	分段
+	Select clips in the Project panel.	请在“项目”面板中选择剪辑。
+	Select only media clips or subclips in Project.	请在“项目”中只选择媒体剪辑或子剪辑。
+	Shot/Take	镜头/条次
+	Temperature (K)	色温 (K)
+	Template Name	模板名称
+	The project changed. Reopen Edit Metadata to review the current values.	项目已变化。请重新打开“编辑元数据”以查看当前值。
+	Transcribing in the background (see the Text panel or Progress)	正在后台转录（请看“文本”面板或进度）
+	White balance	白平衡
+	{name} (mixed)	{name}（混合）
+	{field} (metadata)	{field}（元数据）
+	Bypassed	已旁路
+	Effect slot	效果槽
+	Effect slot {n}	效果槽 {n}
+	Send level	发送级别
+	Send slot	发送槽
+	Send slot {n}	发送槽 {n}
+	Picture	画面
+	Rulers	标尺
+	CPU Preview	CPU 预览
+	Centering Grid	居中网格
+	Dropping frames	正在丢帧
+	Full Screen on Monitor	在显示器上全屏
+	Monitor controls	监视器控件
+	Playing in time	实时播放
+	Restore Program Monitor	恢复节目监视器
+	Select Playback Resolution	选择播放分辨率
+	Select Zoom Level	选择缩放级别
+	Transport	播放控制
+	Auto (Full on GPU)	自动（GPU 上为完整）
+	Choose a display	选择显示器
+	Choose the display for the full screen preview.	选择用于全屏预览的显示器。
+	Display	显示
+	Full Screen	全屏
+	Monitor {n}	显示器 {n}
+	The connected displays changed. Choose again.	连接的显示器已变化。请重新选择。
+	{name} — {width} × {height} (Primary)	{name} — {width} × {height}（主显示器）
+	Camera	摄像机
+	Enabled	启用
+	Offset Audio by	音频偏移
+	Reference track	参考轨道
+	A project name can't contain {characters}	项目名称不能包含 {characters}
+	Create	创建
+	Enter a project name	请输入项目名称
+	Project Name	项目名称
+	There is no folder at this location	此位置没有文件夹
+	“{name}” already exists in this folder	此文件夹中已有“{name}”
+	No Project bin {bin}	没有项目素材箱 {bin}
+	{format} export requires picture	导出 {format} 需要画面
+	{format} export requires sound	导出 {format} 需要声音
+	{name} ({reason})	{name}（{reason}）
+	Show: Search fields	显示：搜索字段
+	Default clip size	默认剪辑大小
+	Grid spacing	网格间距
+	Action	动作
+	Audio Previews	音频预览
+	Capture Format	捕捉格式
+	Captured and Generated	捕捉和生成
+	Display Format	显示格式
+	FilmCraft GPU Acceleration (wgpu)	GPU 加速 (wgpu)
+	FilmCraft Software Only (CPU)	仅软件 (CPU)
+	Project Auto Save	项目自动保存
+	Renderer	渲染器
+	The active sequence changed. Cancel and open Project Settings again.	活动序列已变化。请取消后重新打开“项目设置”。
+	The project changed. Cancel and open Project Settings again.	项目已变化。请取消后重新打开“项目设置”。
+	{label}:	{label}：
+	That session was already recovered or discarded.	该次会话已恢复或已丢弃。
+	Target Duration	目标持续时间
+	Variations	变化
+	A save dialog is unavailable	无法打开保存对话框
+	Save changes to “{name}” before closing?	关闭之前，要保存对“{name}”的更改吗？
+	Scope settings	示波器设置
+	Signal scale	信号刻度
+	Captured View	捕捉视图
+	Channel Format	声道格式
+	Editing Mode	编辑模式
+	Fields	场
+	HLG to SDR	HLG 到 SDR
+	Layout	布局
+	Number of Channels	声道数
+	Pixel Aspect Ratio	像素长宽比
+	Preview File Format	预览文件格式
+	Projection	投影
+	Timebase	时基
+	These are the settings of “{name}”, which is no longer the active sequence. Cancel and open Sequence Settings again.	这些是“{name}”的设置，但它已不是活动序列。请取消后重新打开“序列设置”。
+	Downloaded speech model	已下载的语音模型
+	Let AI agents use this window	允许 AI 代理使用此窗口
+	Part of {model} is downloaded ({size}).	{model} 已下载一部分（{size}）。
+	Remove {model}, {size}	移除 {model}，{size}
+	Removed {model}, {size}.	已移除 {model}，{size}。
+	Remove…	移除…
+	This preference is not available yet.	此首选项还不可用。
+	the presets folder is not available in this session	本次运行中无法使用预设文件夹
+	{model} is downloaded ({size}).	{model} 已下载（{size}）。
+	{model} is not downloaded. Transcribe asks before downloading it.	{model} 尚未下载。转录时会先询问再下载。
+	And {count} more.	还有 {count} 个。
+	FilmCraft shortcuts	默认快捷键
+	Keyboard shortcuts	键盘快捷键
+	Keyboard shortcuts changed	键盘快捷键已更改
+	{set}: {keys} now runs {runs}, not {command}.	{set}：{keys} 现在执行{runs}，不再执行{command}。
+	Slip Monitor	滑移监视器
+	Drag Audio Only	仅拖动音频
+	Drag Video Only	仅拖动视频
+	Drag Video and Audio	拖动视频和音频
+	Another download of this model is still running or stopping…	此模型的另一个下载仍在进行或正在停止…
+	Download and Transcribe	下载并转录
+	Download {model} ({size}) to transcribe	下载 {model}（{size}）以进行转录
+	Downloading {model}: checking the files already here…	正在下载 {model}：检查已有的文件…
+	Downloading {model}: {done} of {total}	正在下载 {model}：{done} / {total}
+	Source: {author} ({source})	来源：{author}（{source}）
+	The download failed. Check your connection and try again.	下载失败。请检查网络连接后重试。
+	The other download has ended. You can download the model now.	另一个下载已结束。现在可以下载此模型。
+	The speech model is still downloading. Transcribe again when it has finished.	语音模型仍在下载。下载完成后请再次转录。
+	These are the terms each publisher states. Read them before you download.	以下是各发布者声明的条款。下载前请先阅读。
+	Transcription runs on this computer; the audio is not sent anywhere.	转录在本机进行；音频不会发送到任何地方。
+	Try Again	重试
+	Times	时间
+	Caption font	字幕字体
+	Caption font style	字幕字体样式
+	Caption in	字幕入点
+	Caption out	字幕出点
+	Caption size	字幕大小
+	Caption style	字幕样式
+	Caption style actions and presets	字幕样式操作和预设
+	Caption text	字幕文字
+	Caption tools	字幕工具
+	Caption track	字幕轨道
+	Copy Track Style	复制轨道样式
+	Name the preset	为预设命名
+	Outline	描边
+	Outline Color	描边颜色
+	Outline Width	描边宽度
+	Paste Track Style	粘贴轨道样式
+	Save Caption Style Preset	保存字幕样式预设
+	Save Current Style as Preset…	将当前样式另存为预设…
+	Search captions	搜索字幕
+	Text colour	文字颜色
+	Graphic text	图形文字
+	Search graphics text	搜索图形文字
+	Selected graphic on {track} at {timecode}	所选图形位于 {track}，{timecode}
+	Find spoken words in any transcribed source, including unused clips.	在任何已转录的源中查找说过的话，包括未使用的剪辑。
+	No matching words.	没有匹配的词语。
+	Search all source transcripts	搜索所有源的转录文本
+	Search could not start: {error}	无法开始搜索：{error}
+	Search failed; the project is unchanged	搜索失败；项目没有变化
+	Search limit reached. Refine your query.	结果过多。请缩小搜索范围。
+	Search results	搜索结果
+	Search status	搜索状态
+	Searching…	正在搜索…
+	Analysing audio	正在分析音频
+	Labelling speakers	正在标记说话人
+	Loading the speech model	正在载入语音模型
+	Reading the audio of {name}	正在读取 {name} 的音频
+	Search transcript	搜索转录文本
+	Stopping…	正在停止…
+	Transcribing…	正在转录…
+	Transcript words	转录词语
+	{name}: Transcribing {percent}%	{name}：正在转录 {percent}%
+	{name}: {action}	{name}：{action}
+	no clip	无剪辑
+	no sequence	无序列
+	Graphics template	图形模板
+	These tracks belong to a sequence that is no longer active. Make it active again, or cancel.	这些轨道所属的序列已不是活动序列。请重新激活该序列，或取消。
+	Include speaker names	包含说话人姓名
+	Include timecodes	包含时间码
+	Plain Text (.txt)	纯文本 (.txt)
+	Transcript Export Settings	转录文本导出设置
+	Invalid duration	持续时间无效
+	Randomize Colors	随机颜色
+	Reset Tile Count	重置拼贴数量
+	Transition	过渡
+	Transition controls	过渡控件
+	Transition settings	过渡设置
+	Transition timeline	过渡时间轴
+	Trim Monitor	修剪监视器
+	Add pause	添加停顿
+	Add to timeline	添加到时间轴
+	Basic voices (built in)	基本语音（内置）
+	Download	下载
+	Download natural voices ({mb} MB)…	下载自然语音（{mb} MB）…
+	Download the natural voices? {mb} MB, once.	要下载自然语音吗？{mb} MB，只需下载一次。
+	Editing the selected narration	正在编辑所选旁白
+	Hear this voice	试听此语音
+	Natural voices	自然语音
+	Natural voices are not included in this build.	此版本不包含自然语音。
+	Natural voices need a one-time download.	自然语音需要下载一次。
+	New narration	新建旁白
+	Pace	语速
+	Synthesizing…	正在合成…
+	Type what you want the voice to say	输入要朗读的内容
+	Vocal pitch	音高
+	{voice} (download)	{voice}（需下载）
+	Input	输入
+	Pre-roll	预卷
+	Boost Quiet Audio Waveforms	增强安静音频的波形
+	Decrease Interface Zoom	缩小界面
+	Increase Interface Zoom	放大界面
+	Accuracy first	准确优先
+	Performance first	性能优先
+	Centering Grid Pattern	居中网格样式
+	Centre Cross	中心十字
+	Diagonals	对角线
+	Golden Ratio	黄金比例
+	Rule of Thirds	三分法
+	Lined Script	场记剧本
+	Hardware Encoding	硬件编码
+	Use the hardware encoder when available	可用时使用硬件编码器
+	Solo Safe	独奏安全
+	Enable Track for Recording	启用轨道以进行录制
+	Target {rate}	目标 {rate}
+	Max {rate}	最大 {rate}
+	keyframe every {n} frames	每 {n} 帧一个关键帧
+	auto level	自动级别
+	No video	无视频
+	No audio	无音频
+	every frame a keyframe	每帧都是关键帧
+	1 pass	1 遍
+	2 pass	2 遍

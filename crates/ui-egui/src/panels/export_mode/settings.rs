@@ -723,10 +723,10 @@ fn video_section(ui: &mut egui::Ui, s: &mut ExportSettings, seq_w: u32, seq_h: u
             // every machine without one keeps the built-in encoder.
             // H.265 and AV1 have only hardware encoders: choosing the format is the opt-in.
             if !hevc {
-                Field::new("Hardware Encoding").show(ui, |ui, _| {
+                Field::new(tl!("Hardware Encoding")).show(ui, |ui, _| {
                     Row::new().show(ui, |ui, _| {
                         if let Some(on) = Checkbox::new(Bind::given(s.hardware_encoding == HardwareEncoding::Auto))
-                            .label("Use the hardware encoder when available")
+                            .label(tl!("Use the hardware encoder when available"))
                             .automation_key("export.video.hardwareEncoding")
                             .show(ui)
                             .value()

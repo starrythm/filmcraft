@@ -479,6 +479,20 @@ pub struct FilmcraftApp {
     pub(crate) unrestored_layout: Option<dock::SavedWorkspace>,
     /// The app's workspaces: built with `.edits(WorkspaceEdits::UntilSaved)`.
     pub workspaces: craft::behavior::dock::WorkspaceSet<PanelKind>,
+    /// The program this editor is a part of, when it is not one of its own.
+    pub host: HostProgram,
+}
+
+/// What a program that embeds the editor asks of it.
+#[derive(Default)]
+pub struct HostProgram {
+    /// The program's name: the window title while no project is open. FilmCraft's community button
+    /// is left out of the header then.
+    pub name: Option<&'static str>,
+    /// Room for the program's own panel under the docked panels of the Edit page, in points.
+    pub bottom: f32,
+    /// Where that room is in this pass; `None` on another page and while the monitor fills the window.
+    pub room: Option<egui::Rect>,
 }
 
 pub struct GpuState {

@@ -424,8 +424,8 @@ fn preview_details(
             for (label, value, key) in [
                 (tl!("Output"), output_path(ex), "output"),
                 ("", sum.format.clone(), "format"),
-                ("", sum.video.clone(), "video"),
-                ("", sum.audio.clone(), "audio"),
+                ("", summary_words(&sum.video), "video"),
+                ("", summary_words(&sum.audio), "audio"),
                 (tl!("Source"), source.clone(), "source"),
                 (tl!("Range"), range.clone(), "range"),
             ] {
@@ -435,6 +435,24 @@ fn preview_details(
         });
     });
     Text::new(tlf!("Estimated file size: {size}", size = format_bytes(sum.estimated_bytes))).shade(Shade::Muted).automation_key("export.estimate").show(ui);
+}
+
+/// A line of the export crate's summary, which is written in English, in the interface's language.
+fn summary_words(line: &str) -> String {
+    let word = |part: &str| {
+        if let Some(rate) = part.strip_prefix("Target ") {
+            tlf!("Target {rate}", rate = rate)
+        } else if let Some(rate) = part.strip_prefix("Max ") {
+            tlf!("Max {rate}", rate = rate)
+        } else if let Some(n) = part.strip_prefix("keyframe every ").and_then(|rest| rest.strip_suffix(" frames")) {
+            tlf!("keyframe every {n} frames", n = n)
+        } else if let Some(profile) = part.strip_suffix(" auto level") {
+            format!("{profile} {}", tl!("auto level"))
+        } else {
+            crate::i18n::t(part).to_owned()
+        }
+    };
+    line.split(", ").map(word).collect::<Vec<_>>().join(", ")
 }
 
 /// The export range in sequence ticks (for the summary).

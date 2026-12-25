@@ -207,11 +207,11 @@ pub(crate) fn track_mixer(app: &mut FilmcraftApp, ui: &mut egui::Ui) {
                 Stack::new().show(ui, |ui, _| {
                     let mut state = state.borrow_mut();
                     Disclosure::new(Bind::bound(&mut state.0.ui.mixer_fx_open))
-                        .label("Show/Hide Effects and Sends")
+                        .label(tl!("Show/Hide Effects and Sends"))
                         .automation_key("mixer.showEffects")
                         .show(ui);
-                    let opener = IconButton::new(IconId::new("menu")).label("Audio Track Mixer menu").automation_key("mixer.menu").show(ui);
-                    Menu::new("Audio Track Mixer menu").opened_by(&opener, Trigger::Click).show(ui, |ui, _| {
+                    let opener = IconButton::new(IconId::new("menu")).label(tl!("Audio Track Mixer menu")).automation_key("mixer.menu").show(ui);
+                    Menu::new(tl!("Audio Track Mixer menu")).opened_by(&opener, Trigger::Click).show(ui, |ui, _| {
                         MenuItem::command("mixer.showHideTracks").automation_key("mixer.menu.showHide").show(ui);
                         MenuItem::command("mixer.meterInputOnly").automation_key("mixer.menu.meterInputOnly").show(ui);
                     });
@@ -539,9 +539,9 @@ fn strip(app: &mut FilmcraftApp, ui: &mut egui::Ui, cx: &mut Ctx<'_>, id: TrackI
             // A submix's third switch is Solo Safe, production's diamond glyph; a track's is the record arm's "R".
             let (part, field, on) = if submix { ("soloSafe", "soloSafe", tr.mixer.solo_safe) } else { ("record", "recordArm", tr.mixer.record_arm) };
             let third = if submix {
-                ToggleButton::new("Solo Safe", Bind::given(on)).icon(craft::behavior::IconId::new("diamond")).icon_only()
+                ToggleButton::new(tl!("Solo Safe"), Bind::given(on)).icon(craft::behavior::IconId::new("diamond")).icon_only()
             } else {
-                ToggleButton::new("R", Bind::given(on)).spoken("Enable Track for Recording".into()).meaning(SwitchMeaning::Record)
+                ToggleButton::new("R", Bind::given(on)).spoken(tl!("Enable Track for Recording").into()).meaning(SwitchMeaning::Record)
             };
             let third = third.automation_key(format!("{key}.{part}"));
             if let Some(value) = third.show(ui).value().copied() {
@@ -845,7 +845,7 @@ fn clip_strip(app: &mut FilmcraftApp, ui: &mut egui::Ui, acts: &std::cell::RefCe
                     acts.borrow_mut().cmd("mixer.setStrip", json!({"strip": tr.id.0, (field): value}));
                 }
             }
-            if let Some(on) = ToggleButton::new("Write keyframes", Bind::given(keyframes))
+            if let Some(on) = ToggleButton::new(tl!("Write keyframes"), Bind::given(keyframes))
                 .icon(IconId::new("key_linear"))
                 .icon_only()
                 .automation_key(format!("{key}.keyframe"))

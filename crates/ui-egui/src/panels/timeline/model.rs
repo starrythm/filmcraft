@@ -163,7 +163,7 @@ impl Storage {
                 }
             })
             .collect();
-        let named = |tr: &Track, name: &str| (!tr.name.is_empty() && tr.name != name).then(|| tr.name.clone());
+        let named = |tr: &Track, name: &str| (!tr.name.is_empty() && tr.name != name).then(|| shown_name(&tr.name));
         let mut rows = Vec::new();
         for (i, tr) in seq.caption_tracks.iter().enumerate() {
             rows.push(Row {
@@ -196,6 +196,16 @@ impl Storage {
             video_dest: tg.video_dest,
             audio_dest: tg.audio_dest,
         }
+    }
+}
+
+/// The name of a track; one still named as it was made reads in the interface language.
+fn shown_name(name: &str) -> String {
+    let made = |kind: &str| name.strip_prefix(kind).and_then(|n| n.parse::<u32>().ok());
+    match (made("Video "), made("Audio ")) {
+        (Some(n), _) => tlf!("Video {n}", n = n),
+        (_, Some(n)) => tlf!("Audio {n}", n = n),
+        _ => name.to_owned(),
     }
 }
 

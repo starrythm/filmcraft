@@ -168,6 +168,7 @@ impl FilmcraftApp {
             hindi_pref_save_error: None,
             applied_ui_scale: None,
             workspace_restored: false,
+            host: crate::HostProgram::default(),
             unrestored_layout,
             workspaces,
         }

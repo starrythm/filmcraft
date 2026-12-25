@@ -1,5 +1,5 @@
-//! The Timeline's empty state: shown while no sequence is open. It offers the demo project and
-//! takes project items and files to make the first sequence.
+//! The Timeline's empty state: shown while no sequence is open. It offers to import media and
+//! the demo project, and takes project items and files to make the first sequence.
 
 use craft::theme::Variant;
 use craft::ui::buttons::Button;
@@ -17,14 +17,20 @@ use crate::drag::DragPayload;
 pub(crate) fn show(app: &mut FilmcraftApp, ui: &mut Ui) {
     let room = ui.available_rect_before_wrap();
     let has_sequence = app.session.project.items.values().any(|i| matches!(i.kind, filmcraft_project::ItemKind::Sequence(_)));
-    let mut open_demo = false;
+    let (mut import, mut open_demo) = (false, false);
     {
-        let demo = Button::new(tl!("Open Demo Project")).variant(Variant::PRIMARY).automation_key("timeline.openDemo");
-        let mut notice = crate::panels::empty_state(tl!("Drop media here to create sequence.")).content(demo, |out| open_demo = out.clicks > 0);
+        let files = Button::new(tl!("Import…")).variant(Variant::PRIMARY).automation_key("timeline.import");
+        let demo = Button::new(tl!("Open Demo Project")).variant(Variant::GHOST).automation_key("timeline.openDemo");
+        let mut notice = crate::panels::empty_state(tl!("Drop media here to create sequence."))
+            .content(files, |out| import = out.clicks > 0)
+            .content(demo, |out| open_demo = out.clicks > 0);
         if has_sequence {
             notice = notice.content(Text::new(tl!("Double-click a sequence in the Project panel to open it here.")).shade(Shade::Muted), |_| {});
         }
         notice.show(ui);
+    }
+    if import && let Err(e) = crate::menus::invoke(app, ui.ctx(), "file.import", json!({})) {
+        app.ui.status = e;
     }
     // As File ▸ New ▸ Demo Project, which asks about unsaved changes first.
     if open_demo && let Err(e) = crate::menus::invoke(app, ui.ctx(), "file.openDemoProject", json!({})) {

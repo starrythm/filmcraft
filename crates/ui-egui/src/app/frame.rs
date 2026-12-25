@@ -55,7 +55,7 @@ impl FilmcraftApp {
         }
         // With no project open the window is the app's (FilmCraft Nightly in the nightly build).
         if !self.project_open() {
-            return crate::os_window::name().into();
+            return self.host.name.unwrap_or_else(crate::os_window::name).into();
         }
         if self.session.is_dirty() { tlf!("{name} - Edited", name = self.session.project.name) } else { self.session.project.name.clone() }
     }
@@ -74,6 +74,7 @@ impl FilmcraftApp {
         panels::graphics::session::reconcile(self);
         // One request per bring-forward: this pass's dock runs all pass it, and a later pass does
         // not take the stacking back.
+        self.host.room = None;
         self.dock_focus_pass = self.dock_focus.take();
         self.dock_raise_pass = self.dock_raise.take();
         if self.ui.tts.pending.is_some() || self.ui.tts.download_job.is_some() {
@@ -144,7 +145,11 @@ impl FilmcraftApp {
                 let _ = DropVeil::new(tl!("Import").to_string()).positional().show_with_files(ui, |ui, files| {
                     dropped = files.map(|files| files.files.clone()).unwrap_or_default();
                     match app.ui.mode {
-                        state::Mode::Edit => app.dock_area(ui, rect),
+                        state::Mode::Edit => {
+                            let split = rect.max.y - app.host.bottom.clamp(0.0, rect.height());
+                            app.host.room = (app.host.bottom > 0.0).then(|| egui::Rect::from_min_max(egui::pos2(rect.min.x, split), rect.max));
+                            app.dock_area(ui, egui::Rect::from_min_max(rect.min, egui::pos2(rect.max.x, split)));
+                        }
                         state::Mode::Home => panels::home::show(app, ui),
                         state::Mode::Import => panels::import_mode::show(app, ui),
                         state::Mode::Export => panels::export_mode::show(app, ui),
