@@ -902,6 +902,11 @@ impl MediaPool {
                     self.commit_slate(item, seen, CachedSource { key, source: slate.clone(), reopened_for: None }, OfflineChange::Set(made_offline));
                     return Some(slate);
                 }
+                // The host app puts this source in ([`Self::insert`]), after the project opened. Until
+                // then the item shows a slate and is not called unreadable.
+                MediaRef::File { path } if path.starts_with(filmcraft_project::attached::HOSTED_MEDIA) => {
+                    return Some(Arc::new(SlateSource::new(m.info.clone(), &it.name, OfflineReason::Missing)));
+                }
                 // Develop the refreshed or relinked file on first use. A numbered sequence still
                 // needs its own opener.
                 MediaRef::File { .. }
