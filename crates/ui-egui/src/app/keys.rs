@@ -65,7 +65,7 @@ impl FilmcraftApp {
     /// Whether a dialog is open that owns the keyboard. Some dialogs are modeless or plain egui windows, so the
     /// shortcuts keep running behind them: the playhead ripple delete has no visible selection, so it must not act on
     /// the timeline behind any of them.
-    fn dialog_open(&self, ctx: &egui::Context) -> bool {
+    pub fn dialog_open(&self, ctx: &egui::Context) -> bool {
         let ui = &self.ui;
         self.dialog.is_some()
             || self.ui_error.is_some()
