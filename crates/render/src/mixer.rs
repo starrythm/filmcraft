@@ -1010,6 +1010,16 @@ pub(crate) fn mix_graph_at(
             deliver(o, si, &mut bus, &mut meters);
         }
     }
+    // hosted clips have no track to be mixed on: they go straight into the Mix
+    let hosted = crate::audio::Window { start: x0 - rest.last().map_or(0, |mix| mix.in_lat as i64), frames: total, sr };
+    if let Some(sound) = crate::audio::hosted_sound(project, seq, hosted, sources, plan.strips[ns - 1].width, depth) {
+        let b = bus[ns - 1].get_or_insert_with(|| silent(plan.strips[ns - 1].width, total));
+        for (bc, sc) in b.iter_mut().zip(&sound.channels) {
+            for (d, s) in bc.iter_mut().zip(sc) {
+                *d += *s;
+            }
+        }
+    }
     // submixes in order, then the Mix
     let mut out = silent(plan.strips[ns - 1].width, total);
     for (k, ss) in rest.iter_mut().enumerate() {

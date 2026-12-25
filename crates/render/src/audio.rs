@@ -170,6 +170,23 @@ pub(crate) fn track_input_at(
     transitioned.unwrap_or(dry)
 }
 
+/// The sound of hosted media on the video tracks. The app that draws such a clip can also give it
+/// sound, which has no clip of its own on an audio track.
+pub(crate) fn hosted_sound(project: &Project, seq: &Sequence, win: Window, sources: &dyn SourceProvider, w: usize, depth: u32) -> Option<AudioBuffer> {
+    if seq.audio_tracks.iter().chain(&seq.submix_tracks).any(|t| t.solo) {
+        return None;
+    }
+    let Window { start, frames, sr } = win;
+    let range = TimeRange::from_bounds(Tick::from_units(start, sr as i64), Tick::from_units(start + frames as i64, sr as i64));
+    let clips = seq.video_tracks.iter().filter(|t| t.enabled).flat_map(|t| &t.items);
+    let mut out = None;
+    for item in clips.filter(|i| i.enabled && i.range().overlaps(&range) && project.hosted_media(i.item).is_some()) {
+        let out = out.get_or_insert_with(|| AudioBuffer::silence(sr, w, frames));
+        mix_item(project, item, item, win, sources, out, &ClipLive { vol: None, pan: None, depth });
+    }
+    out
+}
+
 /// `item` lengthened to cover `[t0, t1)` with its media timing unchanged: the part before its in
 /// point and after its out point plays the source's handles (silent where the source has none).
 /// Remixed clips have no linear media to extend and stay as they are.

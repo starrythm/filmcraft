@@ -3,16 +3,21 @@
 
 use std::any::Any;
 use std::fmt::Debug;
+use std::hash::{DefaultHasher, Hash, Hasher};
 use std::sync::Arc;
 
 use serde::{Deserialize, Deserializer, Serialize, Serializer};
 use serde_json::Value;
+
+use crate::{ItemId, MediaRef, Project};
 
 /// Paths of media that the embedding app draws. They name no file on disk.
 pub const HOSTED_MEDIA: &str = "prae://";
 
 pub trait AttachedDocument: Any + Debug + Send + Sync {
     fn to_json(&self) -> Value;
+    /// Changes whenever the picture or sound of the hosted media `path` may.
+    fn stamp(&self, project: &Project, path: &str) -> u64;
     fn as_any(&self) -> &dyn Any;
 }
 
@@ -20,6 +25,11 @@ pub trait AttachedDocument: Any + Debug + Send + Sync {
 impl AttachedDocument for Value {
     fn to_json(&self) -> Value {
         self.clone()
+    }
+    fn stamp(&self, _: &Project, _: &str) -> u64 {
+        let mut h = DefaultHasher::new();
+        self.to_string().hash(&mut h);
+        h.finish()
     }
     fn as_any(&self) -> &dyn Any {
         self
@@ -45,5 +55,15 @@ impl Serialize for Attached {
 impl<'de> Deserialize<'de> for Attached {
     fn deserialize<D: Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
         Ok(Self(Arc::new(Value::deserialize(deserializer)?)))
+    }
+}
+
+impl Project {
+    /// The path of the hosted media `item` plays, directly or as a subclip.
+    pub fn hosted_media(&self, item: ItemId) -> Option<&str> {
+        match &self.resolve_media(item)?.1.media {
+            MediaRef::File { path } if path.starts_with(HOSTED_MEDIA) => Some(path),
+            _ => None,
+        }
     }
 }

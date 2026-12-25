@@ -245,6 +245,11 @@ pub fn audio_segments(project: &Project, seq_id: ItemId) -> Vec<AudioSegment> {
             cuts.push(ceil(x.end()));
         }
     }
+    let hosted: Vec<&TrackItem> = hosted_clips(project, seq).collect();
+    for it in &hosted {
+        cuts.push(ceil(it.start));
+        cuts.push(ceil(it.end()));
+    }
     cuts.sort_unstable();
     cuts.dedup();
     let any_solo = seq.audio_tracks.iter().any(|t| t.solo);
@@ -291,11 +296,20 @@ pub fn audio_segments(project: &Project, seq_id: ItemId) -> Vec<AudioSegment> {
                 heard = true;
             }
         }
+        for it in hosted.iter().filter(|it| it.range().contains(t)) {
+            hash_item(&mut h, project, it, t, TrackKind::Audio, 0);
+            heard = true;
+        }
         if heard {
             out.push(AudioSegment { first_sample: a, samples: b - a, hash: h.hex() });
         }
     }
     out
+}
+
+/// The clips whose sound is mixed from the video tracks (see `audio::hosted_sound`).
+fn hosted_clips<'a>(project: &'a Project, seq: &'a Sequence) -> impl Iterator<Item = &'a TrackItem> {
+    seq.video_tracks.iter().filter(|t| t.enabled).flat_map(|t| &t.items).filter(|i| i.enabled && project.hosted_media(i.item).is_some())
 }
 
 fn prints_time(it: &TrackItem) -> bool {
@@ -331,6 +345,9 @@ fn hash_source(h: &mut Fnv128, project: &Project, id: ItemId, kind: TrackKind, d
     match &pi.kind {
         ItemKind::Media(m) => {
             h.json(&("media", m.content()));
+            if let (Some(path), Some(host)) = (project.hosted_media(id), &project.attached) {
+                h.json(&("hosted", host.0.stamp(project, path)));
+            }
             if matches!(m.media, filmcraft_project::MediaRef::Generator(_)) {
                 // generators may draw their name (demo footage)
                 h.json(&pi.name);
@@ -358,6 +375,9 @@ fn hash_source(h: &mut Fnv128, project: &Project, id: ItemId, kind: TrackKind, d
                         xc.id = Default::default();
                         h.json(&xc);
                     }
+                }
+                for it in hosted_clips(project, s) {
+                    hash_item(h, project, it, Tick::ZERO, kind, depth + 1);
                 }
                 return;
             }
